@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MargRaksha - Road Safety</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#dashboard" class="brand">
+        <img src="/static/margraksha-logo.png" alt="MargRaksha Logo">
+        <span>MargRaksha</span>
+    </a>
+
+    <nav>
+        <a href="#dashboard">Home</a>
+        <a href="#accidentHotspots">Hotspot Map</a>
+        <a href="#accidentTrends">Accident Trends</a>
+        <a href="#emergency">Emergency</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME DASHBOARD -->
+    <section id="dashboard" class="hero">
+        <h1>Welcome to MargRaksha</h1>
+
+        <p>Your companion for safer roads and safer journeys.</p>
+
+        <div class="features">
+
+            <a href="#formSection" class="feature-card" id="predictionCard">
+                <div class="card-icon">🤖</div>
+                <div class="card-content">
+                    <h3>Accident Severity Prediction</h3>
+                    <p>Predict possible accident severity using road and traffic conditions.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="#accidentHotspots" class="feature-card">
+                <div class="card-icon">🗺️</div>
+                <div class="card-content">
+                    <h3>Accident Hotspot Map</h3>
+                    <p>Explore accident locations across different cities.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="#accidentTrends" class="feature-card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Accident Trend Analysis</h3>
+                    <p>View accident trends and severity comparisons.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="#alternativeRoute" class="feature-card">
+                <div class="card-icon">🚦</div>
+                <div class="card-content">
+                    <h3>Alternative Route Suggestion</h3>
+                    <p>Explore alternative routes using Google Maps.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="#weatherSection" class="feature-card">
+                <div class="card-icon">🌦️</div>
+                <div class="card-content">
+                    <h3>Live Weather</h3>
+                    <p>Check local weather conditions before travelling.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="#roadSecurity" class="feature-card">
+                <div class="card-icon">🛡️</div>
+                <div class="card-content">
+                    <h3>Road Safety Tips</h3>
+                    <p>Learn important road safety precautions.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="#ghatRisk" class="feature-card">
+                <div class="card-icon">⛰️</div>
+                <div class="card-content">
+                    <h3>Ghat Road Safety</h3>
+                    <p>Explore Ghat-related road indicators and safety tips.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+            <a href="https://www.tgsrtc.telangana.gov.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="feature-card tgsrtc-card">
+                <div class="card-icon">🚌</div>
+                <div class="card-content">
+                    <h3>TGSRTC Gamyam</h3>
+                    <p>Visit the official TGSRTC website for bus travel services.</p>
+                </div>
+                <span class="card-arrow">›</span>
+            </a>
+
+        </div>
+
+        <div class="home-action-buttons">
+            <button type="button" id="startButton" class="report-button">
+                📝 Report Accident
+            </button>
+
+            <a href="#emergency" class="sos-button">
+                🚨 Emergency SOS
+            </a>
+        </div>
+    </section>
+
+
+    <!-- ACCIDENT HOTSPOT MAP -->
+    <section id="accidentHotspots" class="panel hidden">
+        <h2>🗺️ Accident Hotspot Map</h2>
+        <p>Explore accident locations across different areas.</p>
+
+        <div id="accidentMap" style="height:450px;width:100%;"></div>
+    </section>
+
+
+    <!-- ACCIDENT TREND ANALYSIS -->
+    <section id="accidentTrends" class="panel hidden">
+        <h2>📈 Accident Trend Analysis</h2>
+
+        <p>
+            Explore monthly accident trends and compare Minor, Major and Fatal accidents.
+        </p>
+
+        <div style="width:100%;height:400px;">
+            <canvas id="accidentTrendChart"></canvas>
+        </div>
+
+        <p id="trendStatus" role="status"></p>
+    </section>
+
+
+    <!-- EMERGENCY SOS -->
+    <section id="emergency" class="panel hidden">
+        <h2>🚨 Emergency SOS</h2>
+
+        <p>Get your current location and share it with someone who can help.</p>
+
+        <button type="button" id="locationBtn" class="primary">
+            Get My Location
+        </button>
+
+        <p id="locationStatus" role="status">
+            Location not fetched yet.
+        </p>
+
+        <p id="locationCity"></p>
+
+        <a id="mapsLink" href="#" target="_blank"
+           rel="noopener noreferrer" hidden>
+            📍 Open in Google Maps
+        </a>
+
+        <div class="sos-share-options">
+            <button type="button" id="shareLocationBtn" disabled>
+                Share My Location
+            </button>
+
+            <button type="button" id="whatsappLocationBtn" disabled>
+                Share on WhatsApp
+            </button>
+
+            <button type="button" id="smsLocationBtn" disabled>
+                Share by SMS
+            </button>
+        </div>
+
+        <p>
+            <a href="tel:112" class="emergency-call">
+                📞 Call Emergency Number 112
+            </a>
+        </p>
+
+        <p class="disclaimer">
+            Location is only shared when you choose to share it.
+            Call 112 directly in an emergency.
+        </p>
+    </section>
+
+
+    <!-- ALTERNATIVE ROUTE -->
+    <section id="alternativeRoute" class="panel hidden">
+        <h2>🚦 Alternative Route Suggestion</h2>
+
+        <p>Explore alternative routes to your destination.</p>
+
+        <label for="destination">Enter Destination</label>
+
+        <input type="text"
+               id="destination"
+               placeholder="Enter destination"
+               required>
+
+        <button type="button" id="findRouteBtn" class="primary">
+            Find Alternative Route
+        </button>
+
+        <p id="routeStatus" role="status"></p>
+        <p id="trafficWarning" class="traffic-warning" role="alert"></p>
+    </section>
+
+
+    <!-- ROAD SAFETY -->
+    <section id="roadSecurity" class="panel hidden">
+        <h2>🛡️ Road Safety &amp; Security</h2>
+
+        <p>Follow these safety measures to reduce road accident risks.</p>
+
+        <div class="safety-grid">
+
+            <div class="safety-card">
+                <h3>🪖 Helmet Safety</h3>
+                <p>Always wear a certified helmet while riding a two-wheeler.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🚗 Seat Belt</h3>
+                <p>Wear seat belts and ensure all passengers are protected.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🚦 Traffic Rules</h3>
+                <p>Follow traffic signals, speed limits and road signs.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>📵 Avoid Distractions</h3>
+                <p>Never use a mobile phone while driving.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🌧️ Weather Precautions</h3>
+                <p>Drive slowly during rain or fog and maintain a safe distance.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🚑 Emergency Help</h3>
+                <p>In an emergency, call 112 and share your location.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ACCIDENT DETAILS FORM -->
+    <section id="formSection" class="panel hidden">
+        <h2>Accident Details</h2>
+
+        <form id="predictionForm">
+            <div class="form-grid">
+
+                <label for="area">
+                    Select Detailed Area
+
+                    <select id="area" required>
+                        <option value="">Select area</option>
+
+                        <optgroup label="Urban Areas">
+                            <option value="Urban">City Centre</option>
+                            <option value="Urban">Residential Area</option>
+                            <option value="Urban">Commercial Area</option>
+                            <option value="Urban">School Zone</option>
+                            <option value="Urban">Hospital Zone</option>
+                            <option value="Urban">Market Area</option>
+                            <option value="Urban">Urban Junction</option>
+                        </optgroup>
+
+                        <optgroup label="Rural Areas">
+                            <option value="Rural">Village Road</option>
+                            <option value="Rural">Agricultural Area</option>
+                            <option value="Rural">Rural Junction</option>
+                            <option value="Rural">Village Residential Area</option>
+                        </optgroup>
+
+                        <optgroup label="Highway Areas">
+                            <option value="Highway">National Highway</option>
+                            <option value="Highway">State Highway</option>
+                            <option value="Highway">Expressway</option>
+                            <option value="Highway">Bypass Road</option>
+                        </optgroup>
+                    </select>
+                </label>
+
+
+                <label for="road_type">
+                    Road Type
+
+                    <select id="road_type" required>
+                        <option value="">Select road type</option>
+                        <option value="Highway">Highway</option>
+                        <option value="Intersection">Intersection</option>
+                        <option value="Urban Road">Urban Road</option>
+                        <option value="Rural Road">Rural Road</option>
+                        <option value="Ghat Road">Ghat Road</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+
+
+                <label for="lanes">
+                    Number of Lanes
+                    <input id="lanes" type="number"
+                           min="1" max="20" required>
+                </label>
+
+
+                <label for="weather">
+                    Weather
+
+                    <select id="weather" required>
+                        <option value="">Select weather</option>
+                        <option value="Clear">Clear</option>
+                        <option value="Rain">Rain</option>
+                        <option value="Fog">Fog</option>
+                        <option value="Cloudy">Cloudy</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+
+
+                <label for="traffic_density">
+                    Traffic Density
+
+                    <select id="traffic_density" required>
+                        <option value="">Select density</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </label>
+
+
+                <label for="traffic_signal">
+                    Traffic Signal
+
+                    <select id="traffic_signal" required>
+                        <option value="">Select signal condition</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Functioning">Functioning</option>
+                        <option value="Not Functioning">Not Functioning</option>
+                    </select>
+                </label>
+
+
+                <label for="hour">
+                    Select Time
+                    <input id="hour" type="time" required>
+                </label>
+
+
+                <label for="visibility">
+                    Visibility
+                    <input id="visibility" type="number"
+                           min="0" step="any" required>
+                </label>
+
+
+                <label for="vehicles_involved">
+                    Vehicles Involved
+                    <input id="vehicles_involved" type="number"
+                           min="1" required>
+                </label>
+
+            </div>
+
+            <p id="errorMessage" class="error" role="alert"></p>
+
+            <button type="submit" id="predictButton"
+                    class="primary full">
+                Predict Accident Severity
+            </button>
+
+            <button type="button" id="formHomeButton"
+                    class="secondary full">
+                Back to Home
+            </button>
+        </form>
+    </section>
+
+
+    <!-- PREDICTION RESULT -->
+    <section id="resultSection" class="panel hidden">
+        <h2>📊 Accident Severity Prediction</h2>
+
+        <div class="result-summary">
+            <h3>Predicted Accident Severity</h3>
+            <div id="severityBadge" class="severity-badge"></div>
+            <p id="riskText" class="risk-text"></p>
+            <p id="resultError" class="error" role="alert"></p>
+        </div>
+
+        <div class="result-details">
+            <h3>📍 Accident Location</h3>
+
+            <p>
+                <strong>Area:</strong>
+                <span id="resultArea">-</span>
+            </p>
+        </div>
+
+        <div class="probability-section">
+            <h3>📈 Severity Probability Analysis</h3>
+
+            <p>
+                Estimated probability for each accident severity category:
+            </p>
+
+            <div class="probability-row">
+                <div class="probability-label">
+                    <span>Fatal Severity</span>
+                    <span id="fatalValue">0%</span>
+                </div>
+                <div class="progress">
+                    <div id="fatalBar" class="bar fatal-bar"></div>
+                </div>
+            </div>
+
+            <div class="probability-row">
+                <div class="probability-label">
+                    <span>Major Severity</span>
+                    <span id="majorValue">0%</span>
+                </div>
+                <div class="progress">
+                    <div id="majorBar" class="bar major-bar"></div>
+                </div>
+            </div>
+
+            <div class="probability-row">
+                <div class="probability-label">
+                    <span>Minor Severity</span>
+                    <span id="minorValue">0%</span>
+                </div>
+                <div class="progress">
+                    <div id="minorBar" class="bar minor-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="conditions">
+            <h3>🚗 Entered Accident Conditions</h3>
+
+            <p>
+                <strong>Vehicles Involved:</strong>
+                <span id="conditionVehicles">-</span>
+            </p>
+
+            <p>
+                <strong>Weather Condition:</strong>
+                <span id="conditionWeather">-</span>
+            </p>
+
+            <p>
+                <strong>Road Type:</strong>
+                <span id="conditionRoad">-</span>
+            </p>
+
+            <p>
+                <strong>Traffic Density:</strong>
+                <span id="conditionTraffic">-</span>
+            </p>
+        </div>
+
+        <div class="safety-note">
+            <h3>⚠️ Important Safety Note</h3>
+
+            <p>
+                This result is an estimated prediction from a Machine Learning model,
+                not a guarantee of actual accident severity. Always follow traffic rules.
+            </p>
+        </div>
+
+        <button type="button" id="againButton" class="primary">
+            Predict Again
+        </button>
+
+        <button type="button" id="resultHomeButton" class="secondary">
+            Back to Home
+        </button>
+    </section>
+
+
+    <!-- LIVE WEATHER -->
+    <section id="weatherSection" class="panel hidden">
+        <h2>🌦️ Live Weather</h2>
+
+        <p id="weatherLocation">
+            Allow location access to get your local weather.
+        </p>
+
+        <div id="weatherInfo">
+            <p>Temperature: -- °C</p>
+            <p>Weather: --</p>
+            <p>Humidity: -- %</p>
+            <p>Wind Speed: -- km/h</p>
+        </div>
+
+        <button type="button" id="weatherBtn" class="primary">
+            Get Live Weather
+        </button>
+
+        <p id="weatherWarning" role="status" aria-live="polite"></p>
+    </section>
+
+
+    <!-- GHAT ROAD FEATURE ANALYSIS -->
+    <section id="roadFeatureAnalysis" class="panel hidden">
+        <h2>🛣️ Ghat-Related Road Feature Analysis</h2>
+
+        <p>
+            Analysis of curved-road and steep-grade accidents across 50 cities
+            in India during 2019. These are indicators for Ghat road safety analysis.
+        </p>
+
+        <div class="analysis-chart">
+            <h3>Curved Road Accidents</h3>
+
+            <img src="/static/curved_road_accidents.png"
+                 alt="Curved road accident chart"
+                 style="width:100%;max-width:900px;height:auto;">
+        </div>
+
+        <div class="analysis-chart">
+            <h3>Steep Grade Road Accidents</h3>
+
+            <img src="/static/steep_grade_accidents.png"
+                 alt="Steep grade accident chart"
+                 style="width:100%;max-width:900px;height:auto;">
+        </div>
+
+        <div class="result-summary">
+            <h3>📊 Ghat-Related Road Indicators</h3>
+
+            <p>
+                <strong>Curved Road Accidents:</strong>
+                10,573
+            </p>
+
+            <p>
+                <strong>Steep Grade Accidents:</strong>
+                1,449
+            </p>
+
+            <p>
+                <strong>Data Coverage:</strong>
+                50 cities (2019)
+            </p>
+
+            <p>
+                These are curved-road and steep-grade indicators,
+                not confirmed Ghat-road-only accident totals.
+            </p>
+        </div>
+
+        <p class="disclaimer">
+            Source: Cities-wise road feature accident data, 2019.
+        </p>
+    </section>
+
+
+    <!-- GHAT RISK INDICATORS -->
+    <section id="ghatRisk" class="panel hidden">
+        <h2>⛰️ Ghat Road Risk Indicators</h2>
+
+        <p>
+            These are road-feature indicators, not a measured
+            Ghat-road-specific risk score.
+        </p>
+
+        <div class="safety-grid">
+
+            <div class="safety-card">
+                <h3>↩️ Curved Roads</h3>
+                <p class="risk-number">10,573</p>
+                <p>Reported accidents</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>⛰️ Steep Grade Roads</h3>
+                <p class="risk-number">1,449</p>
+                <p>Reported accidents</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>📍 Data Coverage</h3>
+                <p class="risk-number">50</p>
+                <p>Cities covered in 2019</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- GHAT SAFETY RECOMMENDATIONS -->
+    <section id="ghatSafety" class="panel hidden">
+        <h2>⛰️ Ghat Road Safety Recommendations</h2>
+
+        <div class="safety-grid">
+
+            <div class="safety-card">
+                <h3>↩️ Sharp Turns</h3>
+                <p>Reduce speed before sharp curves. Avoid sudden braking.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>⛰️ Steep Slopes</h3>
+                <p>
+                    Maintain a safe distance and use the appropriate gear while descending.
+                </p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🌫️ Fog Precautions</h3>
+                <p>Use low-beam headlights and drive slowly when visibility is poor.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🚫 Safe Overtaking</h3>
+                <p>Avoid overtaking near blind curves and narrow mountain roads.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🛞 Vehicle Inspection</h3>
+                <p>Check brakes, tyres and lights before travelling.</p>
+            </div>
+
+            <div class="safety-card">
+                <h3>🚗 Safe Speed</h3>
+                <p>Follow posted speed limits and road warning signs.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- GHAT CONCLUSION -->
+    <section id="ghatConclusion" class="panel hidden">
+        <h2>📌 Ghat Road Analysis - Conclusion</h2>
+
+        <p>
+            Curved roads and steep gradients are important road-safety
+            considerations. Drivers should reduce speed near sharp turns,
+            maintain safe distances and avoid risky overtaking.
+        </p>
+
+        <p>
+            Further Ghat-road-specific and severity-labelled data is needed
+            for accurate Ghat Road accident severity prediction.
+        </p>
+    </section>
+
+
+    <!-- HOURLY ANALYSIS -->
+    <section id="hourlyAnalysis" class="panel hidden">
+        <h2>🕒 Hourly Accident Analysis</h2>
+
+        <p>Accident distribution across different hours of the day.</p>
+
+        <div class="analysis-chart">
+            <h3>Accidents by Hour</h3>
+
+            <img src="/static/hourly_accidents.png"
+                 alt="Hourly road accident analysis chart"
+                 style="width:100%;max-width:900px;height:auto;">
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>MargRaksha | Road Accident Severity Prediction</p>
+    <p>Road Safety for a Better Tomorrow</p>
+</footer>
+
+
+<script src="/script.js" defer></script>
+
+</body>
+</html>

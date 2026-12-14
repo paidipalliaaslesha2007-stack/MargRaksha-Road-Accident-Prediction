@@ -1,0 +1,19 @@
+{
+    "accuracy_percent": 41.3,
+    "macro_f1": 0.3194,
+    "cross_validation_macro_f1": 0.3295,
+    "training_records": 16000,
+    "testing_records": 4000,
+    "best_parameters": {
+        "model__n_estimators": 100,
+        "model__min_samples_split": 10,
+        "model__min_samples_leaf": 4,
+        "model__max_features": 0.8,
+        "model__max_depth": 30
+    },
+    "severity_classes": [
+        "fatal",
+        "major",
+        "minor"
+    ]
+}

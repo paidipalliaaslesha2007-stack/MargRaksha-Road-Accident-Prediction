@@ -1,0 +1,810 @@
+
+/* ==========================================
+   MAR GRAKSHA - MAIN STYLESHEET
+   English Only | Green Theme
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #25364a;
+    background: #f5f7f7;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f7f9f8;
+}
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
+.navbar {
+    min-height: 90px;
+    background: linear-gradient(120deg, #08a982, #16b99c);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    gap: 20px;
+    box-shadow: 0 2px 8px #00000015;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.navbar nav a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+main {
+    width: min(1000px, 94%);
+    margin: 25px auto 45px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   DASHBOARD / HERO
+========================================== */
+
+.hero {
+    text-align: center;
+    padding: 25px 0 15px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.2;
+    margin: 12px 0;
+    color: #222;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #079c7e;
+}
+
+.hero > p {
+    color: #66778a;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* ==========================================
+   FEATURE CARDS
+========================================== */
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 110px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    box-shadow: 0 2px 7px #00000012;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #00000018;
+}
+
+.feature-card .card-icon {
+    flex-shrink: 0;
+    font-size: 32px;
+    margin: 0;
+}
+
+.feature-card .card-content {
+    flex: 1;
+}
+
+.feature-card h3 {
+    color: #171717;
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.feature-card p {
+    color: #777;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.feature-card .card-arrow {
+    font-size: 25px;
+    color: #079c7e;
+}
+
+/* TGSRTC CARD */
+
+.tgsrtc-card {
+    border: 2px solid #16b89a;
+}
+
+.tgsrtc-card:hover {
+    box-shadow: 0 5px 15px #16b89a25;
+}
+
+/* ==========================================
+   HOME ACTION BUTTONS
+========================================== */
+
+.home-action-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.report-button {
+    background: #079f80;
+    color: white;
+}
+
+.sos-button {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #e94d5b;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* ==========================================
+   GENERAL BUTTONS
+========================================== */
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #8bcaff;
+    outline-offset: 3px;
+}
+
+.primary,
+#startButton {
+    background: #079f80;
+    color: white;
+}
+
+.primary:hover,
+#startButton:hover {
+    background: #087c68;
+}
+
+.secondary {
+    background: #e8f2fb;
+    color: #24638f;
+}
+
+.secondary:hover {
+    background: #d9eafa;
+}
+
+.full {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* ==========================================
+   GENERAL PANELS
+========================================== */
+
+.panel {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #0000000d;
+    text-align: center;
+}
+
+.panel h2 {
+    color: #222;
+    font-size: 24px;
+    margin: 0 0 12px;
+}
+
+.panel > p {
+    color: #66778a;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   MAP
+========================================== */
+
+#accidentMap {
+    width: 100%;
+    min-height: 350px;
+    border-radius: 10px;
+    margin-top: 20px;
+    z-index: 1;
+}
+
+/* ==========================================
+   CHARTS
+========================================== */
+
+.analysis-chart {
+    margin: 25px 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+.analysis-chart h3 {
+    color: #07866f;
+}
+
+#accidentTrendChart {
+    max-width: 100%;
+}
+
+/* ==========================================
+   EMERGENCY SOS
+========================================== */
+
+#locationBtn {
+    background: #079f80;
+    color: white;
+    min-width: 180px;
+    margin: 10px 0;
+}
+
+#locationStatus {
+    min-height: 22px;
+    margin: 15px 0;
+    color: #526579;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#locationCity {
+    font-weight: 600;
+}
+
+#mapsLink {
+    display: inline-block;
+    color: #0878c9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+#mapsLink:hover {
+    text-decoration: underline;
+}
+
+#mapsLink[hidden] {
+    display: none;
+}
+
+.sos-share-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.sos-share-options button {
+    background: #e0f2fe;
+    color: #075985;
+    padding: 12px 18px;
+}
+
+.sos-share-options button:disabled {
+    opacity: 0.5;
+}
+
+.emergency-call {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    background: #e94d5b;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.emergency-call:hover {
+    background: #c92f43;
+}
+
+/* ==========================================
+   ALTERNATIVE ROUTE
+========================================== */
+
+#destination {
+    margin: 15px 0;
+}
+
+.traffic-warning {
+    margin-top: 12px;
+    padding: 12px;
+    color: #92400e;
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   PREDICTION FORM
+========================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    text-align: left;
+    margin-top: 22px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 1px solid #d7e2ed;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: #34465a;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #079f80;
+    box-shadow: 0 0 0 3px #079f8018;
+}
+
+input::placeholder {
+    color: #9aa8b7;
+}
+
+/* ==========================================
+   ERROR MESSAGES
+========================================== */
+
+.error {
+    color: #c92f43;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    margin-top: 14px;
+}
+
+/* ==========================================
+   PREDICTION RESULT
+========================================== */
+
+.result-summary,
+.result-details,
+.probability-section,
+.conditions,
+.safety-note {
+    background: #ffffff;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.result-summary {
+    text-align: center;
+    border-top: 5px solid #079f80;
+}
+
+.result-summary h3,
+.result-details h3,
+.probability-section h3,
+.conditions h3,
+.safety-note h3 {
+    color: #1e293b;
+    margin-bottom: 14px;
+}
+
+.severity-badge {
+    display: inline-block;
+    padding: 12px 28px;
+    margin: 10px 0;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: 800;
+    background: #e0e7ff;
+    color: #1e40af;
+}
+
+.severity-badge.fatal {
+    background: #fee2e2;
+    color: #c92f43;
+}
+
+.severity-badge.major {
+    background: #ffedd5;
+    color: #c46a35;
+}
+
+.severity-badge.minor {
+    background: #dcfce7;
+    color: #159b76;
+}
+
+.risk-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.result-details p,
+.conditions p {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.conditions {
+    text-align: left;
+}
+
+.conditions p {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 13px;
+}
+
+.conditions p:last-child {
+    border-bottom: 0;
+}
+
+.conditions p span {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PROBABILITY BARS
+========================================== */
+
+.probability-row {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.progress {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.fatal-bar {
+    background: #dc2626;
+}
+
+.major-bar {
+    background: #f59e0b;
+}
+
+.minor-bar {
+    background: #16a34a;
+}
+
+/* ==========================================
+   SAFETY NOTE
+========================================== */
+
+.safety-note {
+    background: #fff7ed;
+    border-left: 5px solid #f59e0b;
+}
+
+.safety-note p {
+    color: #7c2d12;
+    line-height: 1.7;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: #7b8998;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+/* ==========================================
+   ROAD SAFETY CARDS
+========================================== */
+
+.safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.safety-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px #00000008;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.safety-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px #00000015;
+}
+
+.safety-card h3 {
+    color: #07866f;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.safety-card p {
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.risk-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #dc2626;
+    margin: 10px 0;
+}
+
+#ghatRisk .safety-card {
+    text-align: center;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 30px 15px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: 80px;
+        padding: 10px 4%;
+        flex-direction: row;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    main {
+        width: 94%;
+        margin-top: 15px;
+    }
+
+    .hero {
+        padding-top: 10px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .feature-card {
+        min-height: 95px;
+        padding: 15px;
+    }
+
+    .feature-card h3 {
+        font-size: 16px;
+    }
+
+    .panel {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .safety-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sos-share-options {
+        flex-direction: column;
+    }
+
+    .sos-share-options button {
+        width: 100%;
+    }
+
+    .home-action-buttons {
+        flex-direction: column;
+    }
+
+    .home-action-buttons button,
+    .home-action-buttons a {
+        width: 100%;
+    }
+
+    .conditions p {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .panel h2 {
+        font-size: 21px;
+    }
+
+    .feature-card {
+        gap: 12px;
+    }
+
+    .feature-card .card-icon {
+        font-size: 27px;
+    }
+}
